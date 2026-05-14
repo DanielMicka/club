@@ -1,0 +1,7 @@
+<h2>Přihlášení</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    <button type="submit">Přihlásit</button>
+</form>

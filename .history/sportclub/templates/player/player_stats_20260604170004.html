@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Domů{% endblock %}
+
+{% block content %}
+<h1>Moje statistiky</h1>
+
+<ul>
+    <li>Odehrané zápasy: {{ stats.matches }}</li>
+    <li>Góly: {{ stats.goals }}</li>
+    <li>Asistence: {{ stats.assists }}</li>
+    <li>Trestné minuty: {{ stats.penalty_minutes }}</li>
+</ul>
+
+<a href="{% url 'player_dashboard' %}">
+    <button>Zpět</button>
+</a>
+{% endblock %}

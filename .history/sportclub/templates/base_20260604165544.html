@@ -1,0 +1,42 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SportClub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <span class="logo">SportClub</span>
+        </div>
+
+        <nav class="nav-right">
+            {% if user.is_authenticated %}
+                {% if user.role == 'coach' %}
+                    <a href="{% url 'coach_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'coach_profile' %}">Profil</a>
+                {% else %}
+                    <a href="{% url 'player_dashboard' %}">Dashboard</a>
+                    <a href="{% url 'player_profile' %}">Profil</a>
+                {% endif %}
+                <a href="{% url 'logout' %}">Odhlásit</a>
+            {% else %}
+                <a href="{% url 'home' %}">Domů</a>
+                <a href="{% url 'login' %}">Přihlásit</a>
+                <a href="{% url 'register' %}">Registrovat</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</body>
+</html>

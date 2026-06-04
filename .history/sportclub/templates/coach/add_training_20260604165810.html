@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Domů{% endblock %}
+
+{% block content %}
+
+<h1>Přidat trénink</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Uložit</button>
+</form>
+{% endblock %}

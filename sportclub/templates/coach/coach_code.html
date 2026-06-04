@@ -1,3 +1,8 @@
+{% extends 'base.html' %}
+
+{% block title %}Domů{% endblock %}
+
+{% block content %}
 <h1>Tvůj trenérský kód</h1>
 <p>Uchovej si ho, budeš ho potřebovat při přihlášení.</p>
 
@@ -6,3 +11,4 @@
 <a href="{% url 'login' %}">
     <button>Přejít na přihlášení</button>
 </a>
+{% endblock %}

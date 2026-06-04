@@ -1,0 +1,32 @@
+<h1>Trenér – Dashboard</h1>
+
+<a href="{% url 'coach_profile' %}">
+    <button>Můj profil</button>
+</a>
+
+
+<a href="{% url 'add_training' %}">
+    <button>Přidat trénink</button>
+</a>
+
+<a href="{% url 'add_match' %}">
+    <button>Přidat zápas</button>
+</a>
+
+<h2>Tréninky</h2>
+<ul>
+    {% for t in trainings %}
+        <li>{{ t.date }} – {{ t.description }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Zápasy</h2>
+<ul>
+    {% for m in matches %}
+        <li>{{ m.date }} – {{ m.opponent }} ({{ m.location }})</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'logout' %}">
+    <button>Odhlásit se</button>
+</a>

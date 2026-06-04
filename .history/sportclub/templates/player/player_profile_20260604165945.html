@@ -1,0 +1,13 @@
+
+<h1>Účet hráče</h1>
+
+<ul>
+    <li>Jméno: {{ user.first_name }} {{ user.last_name }}</li>
+    <li>Email: {{ user.email }}</li>
+    <li>Telefon: {{ user.phone }}</li>
+    <li>Uživatelské jméno: {{ user.username }}</li>
+</ul>
+
+<a href="{% url 'player_dashboard' %}">
+    <button>Zpět</button>
+</a>

@@ -1,0 +1,23 @@
+
+<h1>Profil trenéra</h1>
+
+<ul>
+    <li>Jméno: {{ user.first_name }} {{ user.last_name }}</li>
+    <li>Email: {{ user.email }}</li>
+    <li>Uživatelské jméno: {{ user.username }}</li>
+    <li>Telefon: {{ user.phone }}</li>
+    <li>Role: {{ user.role }}</li>
+</ul>
+
+<h2>Tvůj trenérský kód</h2>
+<p style="font-size: 24px; font-weight: bold;">
+    {{ code }}
+</p>
+
+<a href="{% url 'coach_dashboard' %}">
+    <button>Zpět na dashboard</button>
+</a>
+
+<a href="{% url 'logout' %}">
+    <button>Odhlásit se</button>
+</a>

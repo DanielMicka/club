@@ -1,3 +1,8 @@
+{% extends 'base.html' %}
+
+{% block title %}Domů{% endblock %}
+
+{% block content %}
 <h1>Moje statistiky</h1>
 
 <ul>
@@ -10,3 +15,4 @@
 <a href="{% url 'player_dashboard' %}">
     <button>Zpět</button>
 </a>
+{% endblock %}

@@ -1,0 +1,48 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Domů{% endblock %}
+
+{% block content %}
+<h1>Hráč – Dashboard</h1>
+
+<a href="{% url 'player_profile' %}">
+    <button>profil</button>
+</a>
+<a href="{% url 'player_stats' %}">
+    <button>statistiky</button>
+</a>
+
+<hr>
+
+<h1>Tréninky</h1>
+
+{% if trainings %}
+    <ul>
+        {% for t in trainings %}
+            <li>{{ t.date }} – {{ t.description }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Žádné tréninky nejsou naplánované.</p>
+{% endif %}
+
+<hr>
+
+<h2>Nadcházející zápasy</h2>
+{% if matches %}
+    <ul>
+        {% for m in matches %}
+            <li>
+                {{ m.date }} – {{ m.opponent }}  
+                ({{ m.location }})
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Žádné zápasy nejsou naplánované.</p>
+{% endif %}
+
+<a href="{% url 'logout' %}">
+    <button>Odhlásit se</button>
+</a>

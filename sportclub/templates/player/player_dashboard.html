@@ -1,3 +1,9 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Domů{% endblock %}
+
+{% block content %}
 <h1>Hráč – Dashboard</h1>
 
 <a href="{% url 'player_profile' %}">
@@ -40,3 +46,5 @@
 <a href="{% url 'logout' %}">
     <button>Odhlásit se</button>
 </a>
+
+{% endblock %}
